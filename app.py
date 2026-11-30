@@ -1,26 +1,22 @@
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
+import joblib
+from train_model import preprocess_text
 
-st.set_page_config(page_title="ReviewCheck", page_icon="✅")
+st.set_page_config(page_title="ReviewCheck", page_icon="")
 
-# Hide Streamlit toolbar
-st.markdown("""
-<style>
-header, footer, #MainMenu {
-    display: none;
-}
-[data-testid="stToolbar"] {
-    display: none;
-}
-</style>
-""", unsafe_allow_html=True)
+@st.cache_resource
+def load_model():
+    return joblib.load("models/best_model.pkl")
 
+model = load_model()
+
+# Home
 st.title("ReviewCheck")
 st.caption("AI-Powered Fake Review Detection")
 st.write("Detect suspicious product reviews and improve trust in online shopping.")
 
-# Get Started
 if "start" not in st.session_state:
     st.session_state.start = False
 
@@ -55,45 +51,83 @@ if st.session_state.start:
         if file:
             try:
                 df = pd.read_csv(file)
-                reviews = df["Review"].dropna().tolist()
-                st.dataframe(df)
+                reviews = df["Review"].dropna().astype(str).tolist()
             except Exception:
                 st.error("Upload a valid CSV with a Review column.")
 
     if st.button("Analyze Reviews", type="primary"):
-        st.session_state.analyzed = bool(reviews)
-        st.session_state.show_chart = False
 
-        if not reviews:
-            st.warning("Please enter or upload reviews.")
+        st.session_state.results = None
+        st.session_state.show_chart = False
+        st.session_state.result_method = option
+
+        valid = [
+            (r, preprocess_text(r))
+            for r in reviews if preprocess_text(r)
+        ]
+
+        if not valid:
+            st.warning("Please enter valid English reviews.")
+
+        else:
+            original, cleaned = zip(*valid)
+            predictions = model.predict(list(cleaned))
+
+            labels = {
+                "CG": "Fake",
+                "OR": "Genuine",
+                "Fake": "Fake",
+                "Genuine": "Genuine"
+            }
+
+            if all(p in labels for p in predictions):
+                st.session_state.results = pd.DataFrame({
+                    "Review": original,
+                    "Prediction": [labels[p] for p in predictions]
+                })
+            else:
+                st.error("Unknown model labels.")
 
     # Results
-    if st.session_state.get("analyzed", False):
+    # Results
+results = st.session_state.get("results")
 
-        st.subheader("Analysis Results")
-        st.info("Demo results — AI model not connected yet.")
+if results is not None and st.session_state.result_method == option:
 
-        genuine = 80
-        fake = 20
+    st.subheader("Analysis Results")
 
+    genuine = (results["Prediction"] == "Genuine").sum()
+    fake = (results["Prediction"] == "Fake").sum()
+
+    if option == "Single Review":
+        if genuine == 1:
+            st.success("Likely Genuine Review")
+        else:
+            st.error("Suspicious Review")
+
+    else:
         col1, col2 = st.columns(2)
 
-        col1.success(f"Genuine Reviews: {genuine}%")
-        col2.error(f"Fake Reviews: {fake}%")
+        col1.success(f"Genuine Reviews: {genuine}")
+        col2.error(f"Fake Reviews: {fake}")
 
-        if st.button("Show Pie Chart", type="primary"):
-            st.session_state.show_chart = True
+        if fake > 0:
+            st.subheader("Suspicious Reviews")
+            st.dataframe(results[results["Prediction"] == "Fake"])
 
-        if st.session_state.get("show_chart", False):
+    # Pie Chart
+    if st.button("Show Pie Chart", type="primary"):
+        st.session_state.show_chart = True
 
-            fig, ax = plt.subplots(figsize=(4, 3))
+    if st.session_state.get("show_chart", False):
+        fig, ax = plt.subplots(figsize=(4, 3))
 
-            ax.pie(
-                [genuine, fake],
-                labels=["Genuine", "Fake"],
-                colors=["#16A34A", "#EF4444"],
-                autopct="%1.1f%%"
-            )
+        ax.pie(
+            [genuine, fake],
+            labels=["Genuine", "Fake"],
+            colors=["#16A34A", "#EF4444"],
+            autopct="%1.1f%%"
+        )
 
-            st.pyplot(fig)
-            plt.close(fig)
+        st.pyplot(fig)
+        plt.close(fig)
