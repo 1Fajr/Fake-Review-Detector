@@ -1,9 +1,13 @@
+from pathlib import Path
+import copy
+import json
+import logging
+import sys
 
- configuration
-# 1. Base project directory
+# Configuration
 BASE_DIR = Path(__file__).resolve().parent
 
-# 2. Standardized paths matching pipeline modules
+# Project paths
 DATA_DIR = BASE_DIR / "data"
 RAW_DATA_PATH = DATA_DIR / "fake_reviews_dataset.csv"
 PROCESSED_DATA_PATH = DATA_DIR / "reviews_clean.csv"
@@ -21,20 +25,20 @@ REPORTS_DIR = BASE_DIR / "outputs" / "reports"
 LOGS_DIR = BASE_DIR / "logs"
 LOG_FILE_PATH = LOGS_DIR / "pipeline.log"
 
-# 3. Standardized column names across the team
+# Column names
 RAW_TEXT_COLUMN = "text_"
 TEXT_COLUMN = "text"
-LABEL_COLUMN = "label"        # "CG" (Fake) or "OR" (Real)
-TARGET_COLUMN = "is_fake"     # 1: Fake, 0: Real
+LABEL_COLUMN = "label"
+TARGET_COLUMN = "is_fake"
 RATING_COLUMN = "rating"
 CATEGORY_COLUMN = "category"
 
-# 4. Training and TF-IDF parameters
+# Model parameters
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
 MAX_FEATURES = 5000
 
-# 5. Dictionary config compatible with JSON overrides and pipeline modules
+# Default configuration
 DEFAULT_CONFIG = {
     "paths": {
         "raw_data": str(RAW_DATA_PATH),
@@ -84,8 +88,9 @@ DEFAULT_CONFIG = {
         "license": "Attribution 4.0 International (CC BY 4.0)",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "description": (
-            "Generated fake reviews dataset containing about 20k computer-generated (CG) "
-            "reviews and 20k original (OR) real product reviews across 10 product categories."
+            "Generated fake reviews dataset containing about 20k "
+            "computer-generated (CG) reviews and 20k original "
+            "(OR) real product reviews across 10 product categories."
         ),
     },
 }
@@ -97,17 +102,23 @@ def _deep_update(base: dict, updates: dict) -> dict:
             _deep_update(base[key], value)
         else:
             base[key] = value
+
     return base
 
 
 def get_config(config=None) -> dict:
     cfg = copy.deepcopy(DEFAULT_CONFIG)
+
     if config is not None:
         if isinstance(config, (str, Path)):
             path = Path(config)
+
             if path.is_file():
-                updates = json.loads(path.read_text(encoding="utf-8"))
+                updates = json.loads(
+                    path.read_text(encoding="utf-8")
+                )
                 _deep_update(cfg, updates)
+
         elif isinstance(config, dict):
             _deep_update(cfg, config)
 
@@ -116,11 +127,17 @@ def get_config(config=None) -> dict:
         cfg["paths"][key] = p if p.is_absolute() else BASE_DIR / p
 
     cfg["resolved"] = True
+
     return cfg
 
 
-def setup_logger(name: str = "fake_reviews_project", level: str = "INFO") -> logging.Logger:
+def setup_logger(
+    name: str = "fake_reviews_project",
+    level: str = "INFO"
+) -> logging.Logger:
+
     LOGS_DIR.mkdir(parents=True, exist_ok=True)
+
     logger = logging.getLogger(name)
     logger.setLevel(getattr(logging, level.upper(), logging.INFO))
 
@@ -130,7 +147,10 @@ def setup_logger(name: str = "fake_reviews_project", level: str = "INFO") -> log
             datefmt="%Y-%m-%d %H:%M:%S",
         )
 
-        file_handler = logging.FileHandler(LOG_FILE_PATH, encoding="utf-8")
+        file_handler = logging.FileHandler(
+            LOG_FILE_PATH,
+            encoding="utf-8"
+        )
         file_handler.setFormatter(formatter)
 
         console_handler = logging.StreamHandler(sys.stdout)
@@ -145,5 +165,3 @@ def setup_logger(name: str = "fake_reviews_project", level: str = "INFO") -> log
 if __name__ == "__main__":
     log = setup_logger()
     log.info("Configuration and logger initialized successfully.")
-
- main

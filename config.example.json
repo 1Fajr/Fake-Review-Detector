@@ -1,5 +1,5 @@
 
-  "paths": {
+ {"paths": {
     "raw_data": "data/fake_reviews_dataset.csv",
     "processed_data": "data/reviews_clean.csv",
     "model_path": "models/best_model.pkl",
@@ -62,4 +62,4 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "description": "Generated fake reviews dataset containing about 20k computer-generated (CG) reviews and 20k original (OR) real product reviews across 10 product categories."
   }
-}
+  } 
