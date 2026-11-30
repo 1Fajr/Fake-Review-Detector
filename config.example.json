@@ -1,4 +1,4 @@
-{
+
   "paths": {
     "raw_data": "data/fake_reviews_dataset.csv",
     "processed_data": "data/reviews_clean.csv",
