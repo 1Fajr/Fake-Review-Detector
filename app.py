@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import joblib
 from train_model import preprocess_text
 
-st.set_page_config(page_title="ReviewCheck", page_icon="✅")
+st.set_page_config(page_title="ReviewCheck")
 
 
 @st.cache_resource
@@ -64,7 +64,7 @@ if st.session_state.start:
                     st.error("CSV must contain text_ or Review column.")
 
             except Exception:
-                st.error("Invalid CSV file.")
+                st.error("Invalid CSV file، please try again.")
 
     # Prediction
     if st.button("Analyze Reviews", type="primary"):
@@ -156,4 +156,3 @@ if st.session_state.start:
                 "text/csv"
             )
 
-        st.caption("AI predictions are estimates, not definitive proof.")
