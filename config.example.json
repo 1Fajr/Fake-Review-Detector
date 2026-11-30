@@ -1,1 +1,65 @@
-
+{
+  "paths": {
+    "raw_data": "data/fake_reviews_dataset.csv",
+    "processed_data": "data/reviews_clean.csv",
+    "model_path": "models/best_model.pkl",
+    "vectorizer_path": "models/tfidf_vectorizer.pkl",
+    "evaluation_dir": "reports/evaluation",
+    "figures_dir": "outputs/figures",
+    "reports_dir": "outputs/reports",
+    "log_file": "logs/pipeline.log"
+  },
+  "data": {
+    "required_columns": [
+      "category",
+      "rating",
+      "label",
+      "text_"
+    ],
+    "raw_text_column": "text_",
+    "text_column": "text_",
+    "clean_text_column": "text",
+    "label_column": "label",
+    "target_column": "is_fake",
+    "rating_column": "rating",
+    "category_column": "category",
+    "valid_labels": {
+      "CG": "Fake",
+      "OR": "Real"
+    },
+    "fake_label": "CG",
+    "rating_range": [
+      1,
+      5
+    ]
+  },
+  "cleaning": {
+    "strip_html": true,
+    "normalize_whitespace": true,
+    "min_text_chars": 10,
+    "drop_duplicate_texts": true
+  },
+  "model": {
+    "random_state": 42,
+    "test_size": 0.2,
+    "max_features": 5000,
+    "ngram_range": [
+      1,
+      2
+    ]
+  },
+  "eda": {
+    "top_words": 15
+  },
+  "logging": {
+    "level": "INFO"
+  },
+  "source": {
+    "name": "Fake Reviews Dataset",
+    "author": "mexwell (Kaggle)",
+    "url": "https://www.kaggle.com/datasets/mexwell/fake-reviews-dataset",
+    "license": "Attribution 4.0 International (CC BY 4.0)",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "description": "Generated fake reviews dataset containing about 20k computer-generated (CG) reviews and 20k original (OR) real product reviews across 10 product categories."
+  }
+}
