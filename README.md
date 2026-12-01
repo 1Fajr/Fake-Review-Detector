@@ -75,5 +75,10 @@ pytest
 | **Evaluation Lead** | Performance metrics, confusion matrices, comparison plots, and reproducibility metadata | `evaluation.py`, evaluation reports |
 | **Frontend / App Lead** | Interactive user interface and model inference integration | `app.py` |
 | **Integration & Documentation Lead** | Configuration management, dependency control, repository integration, and technical documentation | `config.py`, `requirements.txt`, `README.md`, Final Report |
-
+## Team Members
+- Fajr Fahad Aldakheel — 2250000116
+- Raneem Abduhhag Alharthi — 2250005846
+- Jana Abdullah Almulhim — 2250002171
+- Mayar Abdulrahman Almogbil — 2250002220
+- Rana Khaled Almaimany — 2250000431
 
