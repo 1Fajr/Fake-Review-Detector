@@ -91,11 +91,29 @@ Evaluates the saved classifiers on the shared test split and exports classificat
 python evaluation.py
 ```
 
+## Model Performance
+
+| Model | Accuracy |
+| :--- | :--- |
+| Logistic Regression | 87.50% |
+| SVM (LinearSVC) | 87.98% |
+
+SVM achieved the highest accuracy.
+
 ### Launch the Web Application
 Starts the interactive Streamlit app for real-time review prediction and batch inspection:
 ```bash
-streamlit run app.py
+python -m streamlit run app.py --theme.base dark --theme.primaryColor "#16A34A"
 ```
+
+### Application Features
+- Single review classification.
+- Batch review analysis using CSV files.
+- Genuine and suspicious review detection.
+- Pie chart visualization.
+- Download prediction results as CSV.
+
+The application supports English reviews. Predictions are estimates, not definitive proof of fake reviews.
 
 ### Run Automated Tests
 ```bash
@@ -116,7 +134,7 @@ pytest
 
 ## Team Members
 - Fajr Fahad Aldakheel — 2250000116
-- Raneem Abduhhag Alharthi — 2250005846
+- Raneem Abdulhah Alharthi — 2250005846
 - Jana Abdullah Almulhim — 2250002171
 - Mayar Abdulrahman Almogbil — 2250002220
 - Rana Khaled Almaimany — 2250000431
