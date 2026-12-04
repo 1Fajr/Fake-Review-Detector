@@ -135,9 +135,6 @@ pytest
 ## Team Members
 - Fajr Fahad Aldakheel — 2250000116
 - Raneem Abdulhah Alharthi — 2250005846
-- Jana Abdullah Almulhim — 2250002171
-- Mayar Abdulrahman Almogbil — 2250002220
 - Rana Khaled Almaimany — 2250000431
 - Jana Abdullah Almulhim — 2250002171
 - Mayar Abdulrahman Almogbil — 2250002220
-- Rana Khaled Almaimany — 2250000431
