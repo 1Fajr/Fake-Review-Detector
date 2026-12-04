@@ -1,8 +1,6 @@
-# Fake-Review-Detector
-An AI-powered web application for detecting fake product reviews using NLP, Machine Learning, and Streamlit. | ARTI303 ,AI2 Final Project
 # 🔍 Fake Review Detector (ARTI303 Final Project)
 
-An AI-powered web application for detecting computer-generated (fake) product reviews versus original (real) reviews using Natural Language Processing (NLP), classical Machine Learning, and Streamlit.
+An AI-powered web application for detecting computer-generated (fake) product reviews versus original (real) reviews using Natural Language Processing (NLP), classical Machine Learning, and Streamlit. | ARTI303 ,AI2 Final Project
 
 ---
 
@@ -45,7 +43,7 @@ Fake-Review-Detector/
 Clone the repository
 git clone [https://github.com/1Fajr/Fake-Review-Detector.git](https://github.com/1Fajr/Fake-Review-Detector.git)
 cd Fake-Review-Detector
-Create and activate a virtual environment (recommended)
+Create and activate a virtual environment
 python -m venv .venv
 # Windows:
 .venv\Scripts\activate
@@ -53,21 +51,22 @@ python -m venv .venv
 source .venv/bin/activate
 Install required dependencies
 pip install -r requirements.txt
+Download the dataset
 Download fake_reviews_dataset.csv from Kaggle and place it inside the data/ directory.
 Data Processing & EDA
-Validates schema, cleans HTML/whitespace, removes duplicates/conflicting labels, generates EDA figures, and exports the cleaned dataset (data/reviews_clean.csv)
+Validates schema, cleans HTML/whitespace, removes duplicates/conflicting labels, generates EDA figures, and exports the cleaned dataset (data/reviews_clean.csv).
 python data_processing.py
 Model Training & Selection
-Splits data (80/20 stratified), extracts TF-IDF features (unigrams & bigrams, max 5,000 features), trains Logistic Regression and Linear SVM (LinearSVC), selects the best classifier by weighted F1-score, and saves artifacts to models/
-python train_model.py
+Splits data (80/20 stratified), extracts TF-IDF features (unigrams & bigrams, max 5,000 features), trains Logistic Regression and Linear SVM (LinearSVC), selects the best classifier by weighted F1-score, and saves artifacts to models/.
 Model Evaluation
-Evaluates the saved classifiers on the shared test split and exports classification reports, confusion matrices, and comparison charts to reports/evaluation/
+Evaluates the saved classifiers on the shared test split and exports classification reports, confusion matrices, and comparison charts to reports/evaluation/.
 python evaluation.py
 Launch the Web Application
-Starts the interactive Streamlit app for real-time review prediction and batch inspection
+Starts the interactive Streamlit app for real-time review prediction and batch inspection:
 streamlit run app.py
 Run Automated Tests
 pytest
+## 👥 Team Roles & Responsibilities
 | Role | Responsibilities | Key Deliverables |
 | :--- | :--- | :--- |
 | **Data Processing Lead** | Data loading, schema validation, cleaning, EDA, and feature transformation | `data_processing.py`, EDA figures |
@@ -81,4 +80,3 @@ pytest
 - Jana Abdullah Almulhim — 2250002171
 - Mayar Abdulrahman Almogbil — 2250002220
 - Rana Khaled Almaimany — 2250000431
-
