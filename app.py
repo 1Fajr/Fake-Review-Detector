@@ -3,16 +3,21 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import joblib
 from train_model import preprocess_text
+from config import MODEL_PATH
 
 st.set_page_config(page_title="ReviewCheck")
 
 
 @st.cache_resource
 def load_model():
-    return joblib.load("models/best_model.pkl")
+    return joblib.load(MODEL_PATH)
 
 
-model = load_model()
+try:
+    model = load_model()
+except Exception:
+    st.error("Unable to load the trained model.")
+    st.stop()
 
 # Home
 st.title("ReviewCheck")
@@ -64,7 +69,7 @@ if st.session_state.start:
                     st.error("CSV must contain text_ or Review column.")
 
             except Exception:
-                st.error("Invalid CSV file، please try again.")
+                st.error("Invalid CSV file, please try again.")
 
     # Prediction
     if st.button("Analyze Reviews", type="primary"):
@@ -155,4 +160,3 @@ if st.session_state.start:
                 "results.csv",
                 "text/csv"
             )
-
