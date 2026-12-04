@@ -48,7 +48,7 @@ Fake-Review-Detector/
 
 ### Clone the repository
 ```bash
-git clone [https://github.com/1Fajr/Fake-Review-Detector.git](https://github.com/1Fajr/Fake-Review-Detector.git)
+//[github.com/1Fajr/Fake-Review-Detector.git](https://github.com/1Fajr/Fake-Review-Detector.git)
 cd Fake-Review-Detector
 ```
 
@@ -135,6 +135,9 @@ pytest
 ## Team Members
 - Fajr Fahad Aldakheel — 2250000116
 - Raneem Abdulhah Alharthi — 2250005846
+- Jana Abdullah Almulhim — 2250002171
+- Mayar Abdulrahman Almogbil — 2250002220
+- Rana Khaled Almaimany — 2250000431
 - Jana Abdullah Almulhim — 2250002171
 - Mayar Abdulrahman Almogbil — 2250002220
 - Rana Khaled Almaimany — 2250000431
